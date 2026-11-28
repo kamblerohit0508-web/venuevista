@@ -1,42 +1,32 @@
-'use client'
-
-import { useState } from 'react'
-import type { EnquiryInput } from '@/lib/enquiry-schema'
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
-  const [response, setResponse] = useState('')
-
-  async function submitTestEnquiry(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-
-    const payload: EnquiryInput = {
-      name: 'Test User',
-      email: 'test@example.com',
-      phone: '+91 98765 43210',
-      venueId: 1,
-      eventType: 'Wedding',
-      eventDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
-        .toISOString()
-        .slice(0, 10),
-      guestCount: 200,
-      message: 'Temporary test enquiry.',
-    }
-
-    const res = await fetch('/api/enquiries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    setResponse(JSON.stringify(await res.json(), null, 2))
-  }
-
   return (
-    <main>
-      <h1>VenueVista</h1>
-      <form onSubmit={submitTestEnquiry}>
-        <button type="submit">Send test enquiry</button>
-      </form>
-      <pre>{response}</pre>
+    <main id="top">
+      <section className="page-top section">
+        <div className="wrap">
+          <h1 className="in">Find a venue worth celebrating.</h1>
+          <p className="in d1 mt-5 max-w-[46ch] text-[17px] text-muted">
+            Hand-picked halls, gardens and terraces across five cities. Tell us about your event and see what fits.
+          </p>
+          <div className="in d2 mt-8 flex gap-3">
+            <a href="#explore" className="btn b1">Explore venues</a>
+            <a href="#how" className="btn b2">How it works</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="categories" className="section">
+        <div className="wrap"><Reveal><div className="head"><h2>What are you celebrating?</h2><p>Category cards arrive in block 2.</p></div></Reveal></div>
+      </section>
+
+      <section id="explore" className="section band">
+        <div className="wrap"><Reveal><div className="head"><h2>Narrow it down, see results instantly.</h2><p>Filters and venue cards arrive in block 3.</p></div></Reveal></div>
+      </section>
+
+      <section id="how" className="section">
+        <div className="wrap"><Reveal><div className="head"><h2>From idea to enquiry in three steps.</h2><p>Discover, compare, enquire.</p></div></Reveal></div>
+      </section>
     </main>
-  )
+  );
 }
