@@ -7,7 +7,7 @@ export default function Cta() {
       <div className="wrap">
         <Reveal><h2>Your perfect venue is closer than you think.</h2></Reveal>
         <Reveal delay={0.1}>
-          <a className="btn b-gold" href="#explore">Explore venues</a>
+          <a className="btn b-gold gb gb-dark" href="#explore">Explore venues</a>
           <a className="btn b2" href="#featured">See top picks</a>
         </Reveal>
       </div>

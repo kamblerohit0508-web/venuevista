@@ -57,7 +57,7 @@ export default function Hero() {
             <label>Budget
               <select name="budget" defaultValue="0"><option value="0">Any</option><option value="5">Under ₹5L</option><option value="10">Under ₹10L</option><option value="20">Under ₹20L</option></select>
             </label>
-            <button className="btn b1" type="submit">Explore venues</button>
+            <button className="btn b1 gb" type="submit">Explore venues</button>
           </form>
         </div>
         <div className="relative">
