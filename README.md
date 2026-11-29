@@ -1,36 +1,234 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VenueVista
 
-## Getting Started
+An event venue discovery and enquiry platform. Visitors can browse venues for weddings, corporate events, birthdays, engagements and private parties, filter and compare them, see a transparent cost estimate, and send an enquiry that is stored in a database.
 
-First, run the development server:
+Built as the technical assessment for the Software Development Internship at ZootechX (Reflex Realty).
+
+- **Live site:** https://venuevista-seven.vercel.app
+- **Repository:** https://github.com/kamblerohit0508-web/venuevista
+
+---
+
+## What it does
+
+**Landing page (10 sections)**
+1. Navigation with a full-screen mobile menu
+2. Hero with a search bar (event, city, guests, budget)
+3. Event categories with live venue counts, starting prices and hover details
+4. Featured venues (a swipe carousel on phones)
+5. Explore: filters, sorting, active filter chips and a compare tray
+6. Venue spotlight
+7. Pricing estimator
+8. How it works, with a scroll-driven progress line
+9. Trust section, with statistics computed from the database
+10. Closing call to action, then the footer
+
+**Venue page** (`/venues/[slug]`): photo, key facts, amenities, sample package rates, similar venues and a sticky enquiry panel (a bottom sheet on phones).
+
+**Interactive features**
+- **Filters** for event type, city, guest count and maximum budget. Results update instantly, and the filter state is kept in the URL so a filtered view can be shared.
+- **Compare:** pin up to three venues and see them side by side. The best value in each row is highlighted, and totals follow the chosen guest count.
+- **Cost estimator:** venue fee plus catering per plate for the chosen guest count. It uses the same formula the API stores with each enquiry.
+
+**Enquiry flow:** name, email, phone, venue, event type, date, guest count and notes. It shows validation errors, a loading state, a success card with a reference number, and an error banner that keeps the user's input.
+
+---
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js (App Router) with React and TypeScript |
+| Styling | Tailwind CSS plus a small custom stylesheet for the design system |
+| Validation | Zod (one schema shared by the browser and the API) |
+| Database | PostgreSQL on Neon (serverless) |
+| ORM | Drizzle ORM and drizzle-kit |
+| Icons and fonts | Lucide React, Fraunces and Inter through `next/font` |
+| Hosting | Vercel (with the Neon integration from the Vercel Marketplace) |
+| Tooling | Node.js, npm, `tsx` for the seed script, ESLint |
+
+---
+
+## Getting started
+
+**Requirements:** Node.js 20 or newer, npm, and a PostgreSQL database. A free Neon database works well.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/kamblerohit0508-web/venuevista.git
+cd venuevista
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Create a database at [neon.tech](https://neon.tech) (or add Neon to a Vercel project) and copy its connection string.
+2. Copy the example environment file and set the connection string:
+   ```bash
+   cp .env.example .env        # on Windows PowerShell: Copy-Item .env.example .env
+   ```
+   ```
+   DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
+   ```
+3. Create the tables and add the sample venues:
+   ```bash
+   npm run db:push
+   npm run db:seed
+   ```
+4. Start the app:
+   ```bash
+   npm run dev
+   ```
+   Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build |
+| `npm run db:push` | Create or update tables from the schema |
+| `npm run db:seed` | Insert or update the 12 sample venues (safe to re-run) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## API
 
-To learn more about Next.js, take a look at the following resources:
+### `POST /api/enquiries`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Stores an enquiry for a venue.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+{
+  "name": "Asha Patel",
+  "email": "asha@example.com",
+  "phone": "+91 98765 43210",
+  "venueId": 1,
+  "eventType": "Wedding",
+  "eventDate": "2026-12-20",
+  "guestCount": 180,
+  "message": "Looking for an evening ceremony."
+}
+```
 
-## Deploy on Vercel
+| Status | Meaning | Body |
+|---|---|---|
+| `201` | Stored | `{ "ref": "VV-4F29A1", "estimateLakh": 4.74 }` |
+| `422` | Validation failed | `{ "errors": { "email": "Enter a valid email" } }` (one message per field) |
+| `404` | Venue does not exist | error message |
+| `500` | Unexpected failure | `{ "error": "..." }` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Validation rules:** name 2 to 80 characters; valid email; phone with 10 to 15 digits; a known venue; event type from the supported list; event date in the future; guest count between 10 and 1500; optional message up to 1000 characters.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The estimate is calculated on the server: `venue fee + guests × price per plate / 100000` (in lakh rupees). A hidden honeypot field silently discards simple bot submissions.
+
+### `GET /api/health`
+
+Runs a trivial query against the database and returns `{ "ok": true }`. It is used to confirm the deployment can reach the database.
+
+---
+
+## Database
+
+Two tables, defined in `src/db/schema.ts`.
+
+**`venues`:** `id`, `slug` (unique), `name`, `city`, `area`, `description`, `event_types[]`, `capacity_max`, `fee_lakh`, `price_per_plate`, `rating`, `amenities[]`, `images[]`.
+
+**`enquiries`:** `id`, `ref` (unique), `venue_id` (foreign key to `venues.id`), `name`, `email`, `phone`, `event_type`, `event_date`, `guest_count`, `estimate_lakh`, `message` (optional), `created_at` (indexed).
+
+Core columns are `NOT NULL`, so the database rejects incomplete rows even if the API check were bypassed.
+
+---
+
+## Project structure
+
+```
+src/
+  app/
+    page.tsx                 Landing page
+    venues/[slug]/page.tsx   Venue detail page
+    api/enquiries/route.ts   Enquiry API
+    api/health/route.ts      Health check
+    not-found.tsx, error.tsx Styled error pages
+  components/                Hero, Categories, Explore, EnquiryPanel, PricingEstimator, ...
+  lib/
+    venues.ts                Venue types, data access, estimate formula
+    enquiry-schema.ts        Zod schema shared by form and API
+  db/
+    schema.ts, index.ts      Drizzle schema and database client
+scripts/seed.ts              Sample data
+public/venues, public/categories   Photos
+```
+
+---
+
+## Design and technical decisions
+
+- **Visual identity:** an editorial, hospitality-inspired look with ivory backgrounds, deep forest green, a gold accent, a serif display face and an arch motif drawn from Indian architecture. It is deliberately different from a typical purple-gradient SaaS template.
+- **One validation schema:** the browser form and the API import the same Zod schema, so the rules cannot drift apart.
+- **Server-side estimate:** the stored estimate is computed on the server, so the client cannot send a price.
+- **Venues from the database:** the page reads venues at request time, and category counts, statistics and prices follow the data automatically.
+- **Filter state in the URL:** filtered views are shareable, and the hero search and category cards link into Explore with their filters applied.
+- **Accessibility:** semantic headings and landmarks, visible focus outlines, a skip link, labelled form fields with `aria-invalid` and live regions, 44 px touch targets, and `prefers-reduced-motion` support.
+- **Performance:** images are served through `next/image`, only the hero image is prioritised, and animation is limited to opacity and transform.
+
+---
+
+## Deployment
+
+The app is deployed on Vercel. The Neon integration from the Vercel Marketplace provides `DATABASE_URL` for all environments. To deploy your own copy: import the repository in Vercel, add a Neon database to the project, run `npm run db:push` and `npm run db:seed` once against that database, and redeploy.
+
+---
+
+## Known limitations
+
+- Guest count is checked against venue capacity in the browser only. The API checks the allowed range but not the individual venue's capacity.
+- There is no rate limiting on the API beyond the honeypot field.
+- Compare selections are not saved between page loads.
+- There is no admin view; enquiries can be inspected with `npx drizzle-kit studio`.
+- Per the assessment brief, payments, authentication and real-time availability are out of scope.
+- Testing was manual (desktop and phone browsers). There are no automated tests.
+
+---
+
+## Sample content and credits
+
+- Venue names, descriptions, prices, ratings and the three testimonials are **fictional sample content** for this prototype. Neighbourhoods and cities are real places, but no real business is represented.
+- Package rates shown for each venue are illustrative.
+- Photographs are free stock images from Pexels and Unsplash, used for illustration only. They do not show the fictional venues.
+
+| Used for | Photographer | Source |
+|---|---|---|
+| Weddings category | thevisionaryvows | Pexels, photo 33417236 |
+| [The Garden Pavilion] | [name] | [link] |
+| [The Heritage Palace] | [name] | [link] |
+| [The Glasshouse] | [name] | [link] |
+| [The Royal Terrace] | [name] | [link] |
+| [The Urban Loft] | [name] | [link] |
+| [The Grand Courtyard] | [name] | [link] |
+| [The Seafront Lawn] | [name] | [link] |
+| [The Orchard House] | [name] | [link] |
+| [The Summit Hall] | [name] | [link] |
+| [The Lakeview Terrace] | [name] | [link] |
+| [The Farmhouse Lawns] | [name] | [link] |
+| [The Skyline Lounge] | [name] | [link] |
+| [Corporate category] | [name] | [link] |
+| [Birthdays category] | [name] | [link] |
+| [Engagements category] | [name] | [link] |
+| [Private parties category] | [name] | [link] |
+
+Fonts: Fraunces and Inter, from Google Fonts (SIL Open Font License). Icons: Lucide (ISC license).
+
+**External templates and design references:** none were copied. The visual direction was developed during the project, and no template, UI kit or third-party design was used.
+
+---
+
+## AI disclosure
+
+AI tools were used in this project, as the assessment asks me to disclose.
+
+| Tool | Used for |
+|---|---|
+| **Claude** (Anthropic, via claude.ai) | Product and UX strategy, the visual design direction and design system, writing the React/Next.js components, styles, API and validation code, the data model, debugging help, and drafting this README |
+| **OpenCode** (model: [model name shown in your tool]) | Running commands on my machine: scaffolding the Next.js project, creating the Drizzle schema and seed script from written specifications, running builds and fixing errors, and committing code |
+| **Vercel and Neon dashboards** | Deployment and database provisioning (not AI) |
+
+I reviewed the code, ran and tested it locally and on the live site, and I can explain its structure and the decisions above.
+
+`AGENTS.md` in the repository root was added by the Next.js scaffold.
