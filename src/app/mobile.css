@@ -1,0 +1,23 @@
+/* Tell browsers this site is designed light-only, so forced dark modes leave our palette alone. */
+:root { color-scheme: light; }
+
+/* Featured venues: swipe carousel on phones, editorial grid from tablet up */
+@media (max-width: 767px) {
+  .feat { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 20px; scrollbar-width: none; }
+  .feat::-webkit-scrollbar { display: none; }
+  .feat > * { flex: 0 0 84%; scroll-snap-align: start; }
+}
+
+/* Explore results: compact horizontal cards on phones so six venues fit in about two screens */
+@media (max-width: 639px) {
+  .vgrid { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .vgrid .card { display: grid; grid-template-columns: 116px 1fr; }
+  .vgrid .card > div:first-child { aspect-ratio: auto !important; min-height: 136px; }
+  .vgrid .card > div:last-child { padding: 12px 14px !important; }
+  .vgrid .card h3 { font-size: 18px; }
+  .vgrid .badge { display: none; }
+  .vgrid .rt { left: 6px; right: auto; top: 6px; padding: 2px 8px; font-size: 12px; }
+  .vgrid .vrow { margin-top: 8px; padding-top: 8px; }
+  .vgrid .vrow span { font-size: 12px; }
+  .vgrid .vrow b { font-size: 18px; }
+}

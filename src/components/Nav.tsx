@@ -30,10 +30,10 @@ export default function Nav() {
   return (
     <header
       className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
-      style={{ background: scrolled || open ? "rgba(250,247,242,.96)" : "transparent", boxShadow: scrolled ? "0 1px 0 var(--color-line)" : "none" }}
+      style={{ background: scrolled || open ? "var(--color-ivory)" : "transparent", boxShadow: scrolled || open ? "0 1px 0 var(--color-line)" : "none" }}
     >
-      <div className="wrap flex h-[68px] items-center justify-between">
-        <Link href="/" className="font-serif text-[23px] font-semibold" onClick={() => setOpen(false)}>
+      <div className="wrap flex h-[64px] items-center justify-between md:h-[68px]">
+        <Link href="/" className="whitespace-nowrap font-serif text-[22px] font-semibold md:text-[23px]" onClick={() => setOpen(false)}>
           VenueVista<span className="ml-0.5 inline-block h-[7px] w-[7px] rounded-full bg-gold" />
         </Link>
         <nav aria-label="Main" className="hidden gap-8 text-[15px] text-muted md:flex">
@@ -41,22 +41,23 @@ export default function Nav() {
             <a key={l.href} href={l.href} className="hover:text-ink">{l.label}</a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
-          <a href="/#explore" className="btn b1 hidden !min-h-[42px] !px-5 md:inline-flex">Plan your event</a>
-          <button
-            type="button"
-            className="inline-flex h-12 w-12 items-center justify-center md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={26} /> : <Menu size={26} />}
-          </button>
+        {/* wrapper hides the button on phones (the .btn class would otherwise override "hidden") */}
+        <div className="hidden md:block">
+          <a href="/#explore" className="btn b1 whitespace-nowrap !min-h-[42px] !px-5">Plan your event</a>
         </div>
+        <button
+          type="button"
+          className="-mr-2 inline-flex h-12 w-12 items-center justify-center md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={26} /> : <Menu size={26} />}
+        </button>
       </div>
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[68px] bg-ivory px-6 pt-10 md:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[64px] bg-ivory px-6 pt-10 md:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-6">
             {links.map((l) => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-serif text-4xl">
