@@ -6,6 +6,7 @@ import { SlidersHorizontal, X } from "lucide-react";
 import Reveal from "./Reveal";
 import VenueCard from "./VenueCard";
 import VenueArt from "./VenueArt";
+import FilterRail from "./FilterRail";
 import { CITIES, EVENT_TYPES, estimateLakh, fmtLakh, type Venue } from "@/lib/venues";
 import "./explore.css";
 import "./compare.css";
@@ -136,35 +137,12 @@ export default function Explore({ venues }: { venues: Venue[] }) {
 
         <div className="explore">
           <div className={`backdrop ${open ? "open" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
-          <aside className={`rail ${open ? "open" : ""}`} aria-label="Filters">
-            <div className="grp">
-              <h4>Event</h4>
-              <div className="chips">
-                {EVENT_TYPES.map((e) => (
-                  <button key={e} type="button" className="chip" aria-pressed={f.events.includes(e)} onClick={() => set({ events: toggle(f.events, e) })}>{e}</button>
-                ))}
-              </div>
-            </div>
-            <div className="grp">
-              <h4>City</h4>
-              <div className="chips">
-                {CITIES.map((c) => (
-                  <button key={c} type="button" className="chip" aria-pressed={f.cities.includes(c)} onClick={() => set({ cities: toggle(f.cities, c) })}>{c}</button>
-                ))}
-              </div>
-            </div>
-            <div className="grp">
-              <h4>Guests: <span className="gv">{f.guests}</span></h4>
-              <input type="range" min={20} max={1000} step={10} value={f.guests} onChange={(e) => set({ guests: +e.target.value })} aria-label="Number of guests" />
-            </div>
-            <div className="grp">
-              <h4>Estimated total up to: <span className="gv">{f.budget >= 30 ? "Any" : `₹${f.budget}L`}</span></h4>
-              <input type="range" min={2} max={30} step={1} value={f.budget} onChange={(e) => set({ budget: +e.target.value })} aria-label="Maximum budget in lakh rupees" />
-            </div>
-            <div className="rail-done">
-              <button type="button" className="btn b1 w-full" onClick={() => setOpen(false)}>Show {results.length} {results.length === 1 ? "venue" : "venues"}</button>
-            </div>
-          </aside>
+          <FilterRail
+            f={f} open={open} count={results.length} activeCount={active.length}
+            onEvent={(e) => set({ events: toggle(f.events, e) })} onCity={(c) => set({ cities: toggle(f.cities, c) })}
+            onGuests={(n) => set({ guests: n })} onBudget={(n) => set({ budget: n })}
+            onClear={clear} onClose={() => setOpen(false)}
+          />
 
           <div>
             <div className="rbar">
@@ -200,12 +178,8 @@ export default function Explore({ venues }: { venues: Venue[] }) {
                     <div key={v.id} className="fadein cwrap">
                       <VenueCard v={v} estimateGuests={f.guests} />
                       <button
-                        type="button"
-                        className="cbtn"
-                        aria-pressed={on}
-                        aria-disabled={full}
-                        title={full ? "You can compare up to 3 venues" : undefined}
-                        onClick={() => toggleCmp(v.id)}
+                        type="button" className="cbtn" aria-pressed={on} aria-disabled={full}
+                        title={full ? "You can compare up to 3 venues" : undefined} onClick={() => toggleCmp(v.id)}
                       >
                         {on ? "✓ Added" : "+ Compare"}
                         <span className="sr-only"> {v.name}</span>

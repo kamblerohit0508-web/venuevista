@@ -3,6 +3,7 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 import "./visuals.css";
 import "./photos.css";
+import "./cat-border.css";
 import { fmtLakh, type Venue } from "@/lib/venues";
 
 const CATS = [
