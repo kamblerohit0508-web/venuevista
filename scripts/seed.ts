@@ -99,7 +99,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 2400,
     rating: '4.7',
     amenities: ['Lawn', 'Sea view', 'Catering', 'Parking', 'Bridal suite'],
-    images: [],
+    images: ['/venues/the-seafront-lawn.jpg'],
   },
   {
     slug: 'the-orchard-house',
@@ -113,7 +113,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 1500,
     rating: '4.6',
     amenities: ['Garden', 'Catering', 'Outdoor seating', 'Parking', 'Bar setup'],
-    images: [],
+    images: ['/venues/the-orchard-house.jpg'],
   },
   {
     slug: 'the-summit-hall',
@@ -127,7 +127,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 1400,
     rating: '4.5',
     amenities: ['Projector and screens', 'Wi-Fi', 'Stage and podium', 'Breakout rooms', 'Catering', 'Parking'],
-    images: [],
+    images: ['/venues/the-summit-hall.jpg'],
   },
   {
     slug: 'the-lakeview-terrace',
@@ -141,7 +141,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 2000,
     rating: '4.8',
     amenities: ['Lake view', 'Terrace', 'Catering', 'Valet parking', 'Bridal suite'],
-    images: [],
+    images: ['/venues/the-lakeview-terrace.jpg'],
   },
   {
     slug: 'the-farmhouse-lawns',
@@ -155,7 +155,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 1900,
     rating: '4.6',
     amenities: ['Lawns', 'Catering', 'Parking', 'Generator backup', 'Guest rooms'],
-    images: [],
+    images: ['/venues/the-farmhouse-lawns.jpg'],
   },
   {
     slug: 'the-skyline-lounge',
@@ -169,7 +169,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 2200,
     rating: '4.4',
     amenities: ['Rooftop', 'Bar', 'DJ setup', 'Catering', 'City view'],
-    images: [],
+    images: ['/venues/the-skyline-lounge.jpg'],
   },
 ]
 
