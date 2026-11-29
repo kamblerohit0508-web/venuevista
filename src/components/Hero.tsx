@@ -1,8 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { EVENT_TYPES, CITIES } from "@/lib/venues";
 import "./visuals.css";
+import "./photos.css";
+
+const SHOW_LIGHTS = false; // set to true to bring back the twinkling lights over the arch
 
 export default function Hero() {
   const router = useRouter();
@@ -58,10 +62,14 @@ export default function Hero() {
         </div>
         <div className="relative">
           <div className="arch hero-arch in d1" aria-hidden="true">
-            <div className="px" ref={px}><div className="scene" style={{ "--h": 160 } as React.CSSProperties} /></div>
-            <div className="lights"><b /><b /><b /><b /><b /><b /><b /></div>
+            <div className="px" ref={px}>
+              <div className="zoomimg">
+                <Image src="/venues/the-royal-terrace.jpg" alt="" fill priority sizes="(min-width: 900px) 460px, 90vw" className="object-cover" />
+              </div>
+            </div>
+            {SHOW_LIGHTS && <div className="lights"><b /><b /><b /><b /><b /><b /><b /></div>}
           </div>
-          <div className="tag in d3"><strong>The Garden Pavilion</strong><span>Pune · open-air celebrations</span></div>
+          <div className="tag in d3"><strong>The Royal Terrace</strong><span>Mumbai · terrace celebrations</span></div>
         </div>
       </div>
     </header>

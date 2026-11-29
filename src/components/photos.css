@@ -1,0 +1,14 @@
+/* real photos inside the arch shapes */
+.zoomimg { position: absolute; inset: 0; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.cat:hover .zoomimg, .cat:focus-visible .zoomimg { transform: scale(1.06); }
+.cat .arch { background: #1d4136; }
+.hero-arch .px .zoomimg { transition: none; }
+
+/* category hover panel: tagline and guest range slide up over the photo (desktop only) */
+.cat-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 56px 16px 18px; color: #fff;
+  background: linear-gradient(to top, rgba(10,20,16,.88), rgba(10,20,16,0));
+  transform: translateY(40%); opacity: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+.cat:hover .cat-info, .cat:focus-visible .cat-info { transform: none; opacity: 1; }
+.cat-info b { display: block; font: 500 15px/1.4 var(--font-sans); }
+.cat-info span { font-size: 13px; opacity: .9; }
+@media (hover: none) { .cat-info { display: none; } }
