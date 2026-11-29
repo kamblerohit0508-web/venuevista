@@ -12,6 +12,18 @@ import Trust from "./Trust";
 export default async function HomeData() {
   await connection();
   const venues = await getVenues();
+
+  if (!venues.length) {
+    return (
+      <section className="section">
+        <div className="wrap" style={{ maxWidth: 560, textAlign: "center" }}>
+          <h2>Venues are taking a moment to load.</h2>
+          <p className="mt-3 text-muted">Please refresh the page in a minute. If it keeps happening, the database may be waking up.</p>
+        </div>
+      </section>
+    );
+  }
+
   const byRating = [...venues].sort((a, b) => b.rating - a.rating);
   return (
     <>
