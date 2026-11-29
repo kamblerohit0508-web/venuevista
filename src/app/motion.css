@@ -1,0 +1,22 @@
+/* Motion language: one curve, three durations, one rise distance. */
+:root {
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-1: 150ms;  /* press, small state changes */
+  --dur-2: 350ms;  /* hover, reveals */
+  --dur-3: 700ms;  /* hero and section entrances */
+  --rise: 20px;
+}
+
+/* Traveling highlight around a button's edge. Add "gb" next to .btn (and "gb-dark" on gold buttons). */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.gb { position: relative; isolation: isolate; }
+.gb::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 62%, var(--color-gold) 82%, #fff7e0 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: gb-spin 3.6s linear infinite;
+}
+.gb-dark::before { background: conic-gradient(from var(--a), transparent 0 62%, #fff 85%, transparent 100%); }
+@keyframes gb-spin { to { --a: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .gb::before { animation: none; background: none; border: 1px solid var(--color-gold); } }
