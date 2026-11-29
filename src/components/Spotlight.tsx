@@ -9,7 +9,8 @@ import "./pricing.css";
 /** One venue in detail on the landing page: photo, key facts, amenities, and a way in. */
 export default function Spotlight({ venues }: { venues: Venue[] }) {
   const sorted = [...venues].sort((a, b) => b.rating - a.rating);
-  const v = sorted[5] ?? sorted[0]; // a venue the featured section doesn't already lead with
+  const pool = sorted.filter((x) => x.slug !== "the-seafront-lawn");
+  const v = pool[5] ?? pool[0];
   if (!v) return null;
   return (
     <section id="spotlight" className="section dark-ch dark-top">
