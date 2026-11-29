@@ -15,7 +15,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 1800,
     rating: '4.7',
     amenities: ['Garden', 'Catering', 'Parking'],
-    images: [],
+    images: ['/venues/the-garden-pavilion.jpg'],
   },
   {
     slug: 'the-heritage-palace',
@@ -29,7 +29,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 2400,
     rating: '4.9',
     amenities: ['Banquet halls', 'Catering', 'Valet parking'],
-    images: [],
+    images: ['/venues/the-heritage-palace.jpg'],
   },
   {
     slug: 'the-glasshouse',
@@ -43,7 +43,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 1500,
     rating: '4.6',
     amenities: ['Indoor venue', 'Catering', 'Sound system'],
-    images: [],
+    images: ['/venues/the-glasshouse.jpg'],
   },
   {
     slug: 'the-royal-terrace',
@@ -57,7 +57,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 2600,
     rating: '4.8',
     amenities: ['Rooftop', 'Catering', 'Valet parking'],
-    images: [],
+    images: ['/venues/the-royal-terrace.jpg'],
   },
   {
     slug: 'the-urban-loft',
@@ -71,7 +71,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 1200,
     rating: '4.5',
     amenities: ['Indoor venue', 'Sound system', 'Catering'],
-    images: [],
+    images: ['/venues/the-urban-loft.jpg'],
   },
   {
     slug: 'the-grand-courtyard',
@@ -85,7 +85,7 @@ const sampleVenues: (typeof venues.$inferInsert)[] = [
     pricePerPlate: 2200,
     rating: '4.8',
     amenities: ['Courtyard', 'Banquet halls', 'Parking'],
-    images: [],
+    images: ['/venues/the-grand-courtyard.jpg'],
   },
 ]
 
