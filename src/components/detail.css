@@ -48,7 +48,7 @@
 .spin { width: 16px; height: 16px; border: 2px solid rgba(250,247,242,.4); border-top-color: var(--color-ivory); border-radius: 50%; animation: sp .7s linear infinite; margin-right: 10px; }
 @keyframes sp { to { transform: rotate(360deg); } }
 .ok { text-align: center; padding: 8px 0; }
-.ok svg { width: 64px; height: 64px; }
+.ok svg { width: 64px; height: 64px; display: block; margin: 0 auto; }
 .ok circle { fill: none; stroke: var(--color-forest); stroke-width: 3; stroke-dasharray: 190; stroke-dashoffset: 190; animation: dr .7s ease forwards; }
 .ok path { fill: none; stroke: var(--color-forest); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: dr .5s .5s ease forwards; }
 @keyframes dr { to { stroke-dashoffset: 0; } }
