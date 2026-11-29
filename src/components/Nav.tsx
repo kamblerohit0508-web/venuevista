@@ -32,7 +32,7 @@ function Logo({ onClick }: { onClick: () => void }) {
   }, []);
   return (
     <Link ref={wrap} href="/" aria-label="VenueVista home" onClick={onClick}
-      className="whitespace-nowrap font-serif text-[22px] md:text-[24px]" style={{ fontWeight: 600 }}>
+      className="whitespace-nowrap font-serif text-[22px] text-ivory md:text-[24px]" style={{ fontWeight: 600 }}>
       {"VenueVista".split("").map((c, i) => (
         <span key={i} data-l aria-hidden="true" className="inline-block transition-[font-variation-settings] duration-150"
           style={{ fontVariationSettings: '"wght" 560' }}>{c}</span>
@@ -61,44 +61,36 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
-      style={{ background: scrolled || open ? "var(--color-ivory)" : "transparent", boxShadow: scrolled || open ? "0 1px 0 var(--color-line)" : "none" }}
-    >
-      {/* three columns keep the centre links still while the logo changes weight */}
-      <div className="wrap grid h-[64px] grid-cols-[1fr_auto_1fr] items-center md:h-[68px]">
-        <div className="justify-self-start"><Logo onClick={() => setOpen(false)} /></div>
-        <nav aria-label="Main" className="hidden gap-8 text-[15px] text-muted md:flex">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="group relative py-1 hover:text-ink">
-              {l.label}
-              <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-ink transition-transform duration-300 group-hover:scale-x-100" />
-            </a>
-          ))}
-        </nav>
-        <div className="col-start-3 justify-self-end">
-          <div className="hidden md:block">
-            <a href="/#explore" className="btn b1 gb whitespace-nowrap !min-h-[42px] !px-5">Plan your event</a>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6">
+      <div className={`navbar ${scrolled ? "s" : ""} ${open ? "o" : ""}`}>
+        {/* three columns keep the centre links still while the logo changes weight */}
+        <div className="grid h-[56px] grid-cols-[1fr_auto_1fr] items-center pl-5 pr-2 md:pl-7 md:pr-3">
+          <div className="justify-self-start"><Logo onClick={() => setOpen(false)} /></div>
+          <nav aria-label="Main" className="hidden gap-8 text-[15px] font-medium tracking-[.01em] text-ivory/80 md:flex">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="group relative py-1 hover:text-ivory">
+                {l.label}
+                <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100" />
+              </a>
+            ))}
+          </nav>
+          <div className="col-start-3 justify-self-end">
+            <div className="hidden md:block">
+              <a href="/#explore" className="btn b-gold gb gb-dark whitespace-nowrap !min-h-[40px] !px-5">Plan your event</a>
+            </div>
+            <button type="button" className="inline-flex h-11 w-11 items-center justify-center text-ivory md:hidden"
+              aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu"
+              onClick={() => setOpen((o) => !o)}>
+              {open ? <X size={24} /> : <Menu size={24} />}
+            </button>
           </div>
-          <button
-            type="button"
-            className="-mr-2 inline-flex h-12 w-12 items-center justify-center md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={26} /> : <Menu size={26} />}
-          </button>
         </div>
       </div>
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[64px] bg-ivory px-6 pt-10 md:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[76px] bg-ivory px-6 pt-10 md:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-6">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-serif text-4xl">
-                {l.label}
-              </a>
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-serif text-4xl">{l.label}</a>
             ))}
           </nav>
           <a href="/#explore" onClick={() => setOpen(false)} className="btn b1 mt-10 w-full">Plan your event</a>

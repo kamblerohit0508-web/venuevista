@@ -1,0 +1,44 @@
+/* Glass panels behind every section's content. The glass is a pseudo-element so position:fixed
+   children (filter sheet, compare tray, dialogs) keep working. */
+main .section > .wrap, main.section > .wrap, .page-top > .wrap {
+  position: relative; isolation: isolate; width: min(1240px, calc(100% - 24px)); max-width: none;
+  padding: clamp(28px, 4vw, 56px) clamp(18px, 4vw, 56px);
+}
+main .section > .wrap::before, main.section > .wrap::before, .page-top > .wrap::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: clamp(20px, 3vw, 32px);
+  background: rgba(250, 247, 242, .48); border: 1px solid rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 30px 70px -40px rgba(23, 53, 45, .4), inset 0 1px 0 rgba(255, 255, 255, .65);
+}
+.dark-ch > .wrap::before { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .13); box-shadow: none; }
+.cta > .wrap::before { display: none; }
+@media (min-width: 900px) { main .section:not(.dark-top) { padding: 44px 0; } }
+@media (max-width: 700px) {
+  main .section > .wrap::before, main.section > .wrap::before, .page-top > .wrap::before { background: rgba(250, 247, 242, .64); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+}
+
+/* Sections fade in on entering and out on leaving. Pure CSS scroll animation, opacity only:
+   no script touches the markup (so no hydration mismatch) and fixed children are unaffected. */
+@keyframes fx-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fx-out { from { opacity: 1; } to { opacity: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .section:not(.cta) > .wrap > * {
+      animation: fx-in linear both, fx-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 45%, exit 55% exit 100%;
+    }
+    main .section > .wrap .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+}
+
+/* Floating glass top bar */
+.navbar {
+  max-width: 1180px; margin: 0 auto; border-radius: 999px; color: var(--color-ivory);
+  background: rgba(15, 38, 32, .9); border: 1px solid rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .55); transition: background .4s, box-shadow .4s;
+}
+.navbar.s { background: rgba(15, 38, 32, .72); } /* floor of .72 keeps ivory text above 4.5:1 contrast */
+.navbar:hover, .navbar:focus-within, .navbar.o { background: rgba(15, 38, 32, .93); }
+@media (max-width: 767px) { .navbar { border-radius: 20px; } }

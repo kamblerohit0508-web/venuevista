@@ -1,0 +1,9 @@
+/* Silk background everywhere (ivory and gold). The gradient shows if WebGL is unavailable. */
+.silk { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block;
+  background: linear-gradient(135deg, #FAF7F2, #F1EBDF 55%, #F3E3B9); }
+.above-stage { position: relative; } /* no z-index: keeps position:fixed sheets and dialogs above the nav */
+body .band { background: rgba(241, 235, 223, .28); }
+/* dark chapters are tinted forest glass over the silk */
+body .dark-ch { background: rgba(15, 38, 32, .88); position: relative; overflow: hidden; }
+.dark-ch > .wrap { position: relative; z-index: 1; }
+body .cta { background: rgba(15, 38, 32, .9); }

@@ -1,0 +1,23 @@
+/* hero composition: layered arch photo, overlapping round photo, outline arches, floating cards */
+.hv2 { position: relative; max-width: 480px; margin-left: auto; width: 100%; aspect-ratio: 4 / 5.2; --mx: 0; --my: 0; }
+.hv2 > * { position: absolute; }
+.hv2-lines { inset: -7% -9% -4% 5%; width: 114%; height: 109%; overflow: visible; transform: translate(calc(var(--mx) * 10px), calc(var(--my) * 8px)); }
+.hv2-lines path { fill: none; stroke: var(--color-gold); stroke-width: 1.2; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hv2-draw 2.2s .3s var(--ease) forwards; }
+.hv2-lines path + path { animation-delay: .6s; opacity: .5; }
+@keyframes hv2-draw { to { stroke-dashoffset: 0; } }
+.hv2-main { inset: 0; border-radius: 999px 999px 14px 14px; overflow: hidden; background: var(--color-forest);
+  transform: translate(calc(var(--mx) * -6px), calc(var(--my) * -5px)); box-shadow: 0 40px 70px -40px rgba(23, 53, 45, .6); }
+.hv2-main .zoom { position: absolute; inset: -4%; animation: hv2-kb 24s ease-in-out infinite alternate; }
+@keyframes hv2-kb { to { transform: scale(1.08) translateY(-1.5%); } }
+.hv2-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 53, 45, 0) 55%, rgba(23, 53, 45, .38)); }
+.hv2-circle { width: 40%; aspect-ratio: 1; left: -14%; bottom: 5%; border-radius: 50%; overflow: hidden; z-index: 2;
+  border: 6px solid var(--color-ivory); box-shadow: 0 24px 44px -20px rgba(0, 0, 0, .5); transform: translate(calc(var(--mx) * 16px), calc(var(--my) * 12px)); }
+.hv2-chip { background: #fff; border-radius: 12px; padding: 11px 15px; font-size: 14px; z-index: 3; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .35);
+  animation: hv2-float 6s ease-in-out infinite; }
+.hv2-chip strong { display: block; font: 500 16px var(--font-serif); }
+.hv2-chip span { color: var(--color-muted); }
+.hv2-c1 { right: -14px; bottom: 40px; transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 8px)); }
+.hv2-c2 { right: -6px; top: 13%; animation-delay: -3s; transform: translate(calc(var(--mx) * 18px), calc(var(--my) * 10px)); }
+@keyframes hv2-float { 50% { translate: 0 -6px; } }
+@media (max-width: 700px) { .hv2-circle { left: -6%; width: 36%; } .hv2-c1 { right: -4px; } .hv2-c2 { right: 0; } }
+@media (prefers-reduced-motion: reduce) { .hv2-lines path { stroke-dashoffset: 0; } }

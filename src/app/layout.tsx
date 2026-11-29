@@ -4,9 +4,11 @@ import "./globals.css";
 import "./mobile.css";
 import "./polish.css";
 import "./motion.css";
+import "./glass.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
+import SilkBackground from "@/components/SilkBackground";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
@@ -30,10 +32,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${fraunces.variable} ${instrument.variable}`}>
       <body>
         <a href="#main-content" className="skip">Skip to content</a>
+        <SilkBackground />
         <ScrollProgress />
         <Nav />
-        <div id="main-content" tabIndex={-1} style={{ outline: "none" }}>{children}</div>
-        <Footer />
+        <div className="above-stage">
+          <div id="main-content" tabIndex={-1} style={{ outline: "none" }}>{children}</div>
+          <Footer />
+        </div>
       </body>
     </html>
   );
