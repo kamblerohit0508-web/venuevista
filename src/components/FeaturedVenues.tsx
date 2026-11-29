@@ -11,7 +11,7 @@ export default function FeaturedVenues({ venues }: { venues: Venue[] }) {
         <Reveal><div className="head"><h2>Venues people ask for first.</h2><p>Our highest-rated spaces, each checked for capacity and catering.</p></div></Reveal>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {top.map((v, i) => (
-            <Reveal key={v.id} delay={(i % 3) * 0.08} className={i === 0 ? "lg:col-span-2" : ""}>
+            <Reveal key={v.id} delay={(i % 3) * 0.08} className={`h-full ${i === 0 ? "lg:col-span-2" : ""}`}>
               <VenueCard v={v} large={i === 0} />
             </Reveal>
           ))}
