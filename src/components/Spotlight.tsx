@@ -12,7 +12,7 @@ export default function Spotlight({ venues }: { venues: Venue[] }) {
   const v = sorted[5] ?? sorted[0]; // a venue the featured section doesn't already lead with
   if (!v) return null;
   return (
-    <section id="spotlight" className="section">
+    <section id="spotlight" className="section dark-ch dark-top">
       <div className="wrap spot">
         <Reveal>
           <h2>In the spotlight: {v.name}</h2>
@@ -28,7 +28,7 @@ export default function Spotlight({ venues }: { venues: Venue[] }) {
           )}
           <div className="spot-cta">
             <Link href={`/venues/${v.slug}`} className="btn b1">View venue</Link>
-            <a href="#explore" className="btn b2">Compare with others</a>
+            <a href="#explore" className="btn b2">Compare venues</a>
           </div>
         </Reveal>
         <Reveal delay={0.1}>

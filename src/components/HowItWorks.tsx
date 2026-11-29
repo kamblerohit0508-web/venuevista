@@ -5,7 +5,7 @@ import "./explore.css";
 
 const STEPS = [
   { t: "Discover", p: "Browse by occasion or city, or let the filters do the narrowing." },
-  { t: "Compare", p: "See capacity, starting price and a live estimate for your guest count side by side." },
+  { t: "Compare", p: "Pin up to three venues and see capacity, price and a live estimate side by side." },
   { t: "Enquire", p: "Send your date and guest count. The venue replies with availability and a final quote." },
 ];
 

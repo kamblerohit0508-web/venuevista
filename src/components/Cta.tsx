@@ -3,7 +3,7 @@ import "./explore.css";
 
 export default function Cta() {
   return (
-    <section className="cta section">
+    <section className="cta section dark-top">
       <div className="wrap">
         <Reveal><h2>Your perfect venue is closer than you think.</h2></Reveal>
         <Reveal delay={0.1}>

@@ -27,7 +27,7 @@ export default function PricingEstimator({ venues }: { venues: V[] }) {
   ];
 
   return (
-    <section id="pricing" className="section band">
+    <section id="pricing" className="section dark-ch">
       <div className="wrap">
         <Reveal>
           <div className="head">
