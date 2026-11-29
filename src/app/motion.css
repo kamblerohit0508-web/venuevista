@@ -20,3 +20,30 @@
 .gb-dark::before { background: conic-gradient(from var(--a), transparent 0 62%, #fff 85%, transparent 100%); }
 @keyframes gb-spin { to { --a: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .gb::before { animation: none; background: none; border: 1px solid var(--color-gold); } }
+
+/* Section rhythm: tighter spacing than v1 (this file loads last, so it wins). */
+.section { padding: 64px 0; }
+@media (min-width: 900px) { .section { padding: 88px 0; } }
+.head { margin-bottom: 36px; }
+
+/* Dark forest chapter (spotlight and pricing) */
+.dark-ch { background: var(--color-forest); color: var(--color-ivory); }
+.dark-ch + .dark-ch { padding-top: 0; }
+.dark-ch h2, .dark-ch h3 { color: var(--color-ivory); }
+.dark-ch .head p, .dark-ch .text-muted, .dark-ch .small-note { color: rgba(250, 247, 242, .72); }
+.dark-ch .stat3 { border-color: rgba(250, 247, 242, .18); }
+.dark-ch .stat3 span { color: rgba(250, 247, 242, .65); }
+.dark-ch .amen svg { color: var(--color-gold); }
+.dark-ch .btn.b2 { border-color: rgba(250, 247, 242, .55); color: var(--color-ivory); }
+.dark-ch .btn.b2:hover { background: var(--color-ivory); color: var(--color-forest); }
+/* pricing cards stay light on the dark ground so numbers read clearly */
+.dark-ch .pcard { background: var(--color-ivory); color: var(--color-ink); border-color: transparent; }
+.dark-ch .pcard h3 { color: var(--color-ink); }
+.dark-ch .pcard .small-note { color: var(--color-muted); }
+.dark-ch .pk2 > div { background: rgba(250, 247, 242, .06); border-color: rgba(250, 247, 242, .18); }
+.dark-ch .pk2 strong, .dark-ch .pk2 b { color: var(--color-ivory); }
+.dark-ch .pk2 span, .dark-ch .pk2 small { color: rgba(250, 247, 242, .7); }
+
+/* arch-shaped top edge where a dark chapter begins */
+.dark-top { border-radius: 50% 50% 0 0 / 90px 90px 0 0; padding-top: 120px; margin-top: -1px; }
+@media (max-width: 700px) { .dark-top { border-radius: 50% 50% 0 0 / 48px 48px 0 0; padding-top: 88px; } }
