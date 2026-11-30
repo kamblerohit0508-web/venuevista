@@ -225,7 +225,7 @@ public/venues, public/categories   Photos
 
 Fonts: Fraunces and Instrument Sans, from Google Fonts (SIL Open Font License). Icons: Lucide (ISC license).
 
-**Design references:** no template, UI kit or third-party code was copied. For the background, button, logo and photo-ring effects I used short screen recordings of publicly shared component demos (a flowing silk gradient, a moving-border button, a cursor-reactive font weight, a letter-scatter hover and a floating photo ring) as inspiration only, and the implementations in this repository were written from scratch.
+**Design references:** no template, UI kit or third-party code was copied. For the background, button, logo and photo-ring effects I used short screen recordings of publicly shared component demos (a flowing silk gradient, a moving-border button, a cursor-reactive font weight, a letter-scatter hover and a floating photo ring) as inspiration only, and the implementations in this repository were written from scratch. The animated silk/glass background was inspired by a shiny translucent 3D gradient effect seen on a website; the exact source page was not retained. The WebGL shader in this repository is original work.
 
 ---
 
