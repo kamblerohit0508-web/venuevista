@@ -14,9 +14,10 @@
 .wm { display: flex; justify-content: center; margin-top: 8px; overflow: hidden; user-select: none;
   font: 600 clamp(52px, 14.5vw, 232px)/.8 var(--font-serif); letter-spacing: -.03em; white-space: nowrap; padding-bottom: .02em; }
 .wm span { display: inline-block; font-variation-settings: "wght" 560; transform: translateY(108%); opacity: 0;
-  background: linear-gradient(180deg, #f3d9a0 0%, #E0A030 48%, #8a5a12 100%); background-size: 100% 220%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: linear-gradient(180deg, #f6e0b0 0%, #E0A030 50%, #f6e0b0 100%); background-size: 100% 200%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  -webkit-font-smoothing: antialiased;
   transition: transform 1s var(--ease) calc(var(--i) * 60ms), opacity .8s ease calc(var(--i) * 60ms), font-variation-settings .15s; }
-.wm.on span { transform: none; opacity: 1; animation: wm-sheen 7s ease-in-out infinite; animation-delay: calc(var(--i) * 140ms); }
+.wm.on span { transform: none; opacity: 1; animation: wm-sheen 8s ease-in-out infinite; }
 @keyframes wm-sheen { 0%, 100% { background-position: 0 0; } 50% { background-position: 0 100%; } }
 @media (prefers-reduced-motion: reduce) { .wm span { transform: none; opacity: 1; transition: none; animation: none !important; } }
