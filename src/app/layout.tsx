@@ -5,12 +5,14 @@ import "./mobile.css";
 import "./polish.css";
 import "./motion.css";
 import "./glass.css";
+import "./type.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import SilkBackground from "@/components/SilkBackground";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
+// opsz gives large headlines finer hairlines; SOFT rounds the terminals slightly
+const fraunces = Fraunces({ subsets: ["latin"], axes: ["opsz", "SOFT"], variable: "--font-fraunces", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 
 const description =

@@ -1,0 +1,18 @@
+/* testimonials with identity: gold quote mark, arch-shaped initials, the arch outline motif */
+.tq-grid { display: grid; gap: 18px; }
+@media (min-width: 900px) { .tq-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+.tq { position: relative; margin: 0; padding: 30px 26px 24px; display: flex; flex-direction: column; gap: 18px; overflow: hidden; border-radius: 22px;
+  background: rgba(255, 255, 255, .55); border: 1px solid rgba(224, 160, 48, .28); box-shadow: 0 22px 44px -32px rgba(23, 53, 45, .5);
+  transition: transform .5s var(--ease), border-color .4s, box-shadow .5s; }
+.tq:hover { transform: translateY(-4px); border-color: rgba(224, 160, 48, .6); box-shadow: 0 30px 54px -30px rgba(23, 53, 45, .6); }
+.tq::after { content: ""; position: absolute; right: -44px; top: -64px; width: 150px; height: 190px; pointer-events: none;
+  border: 1px solid rgba(224, 160, 48, .3); border-radius: 999px 999px 0 0; transition: transform .6s var(--ease); }
+.tq:hover::after { transform: translate(-8px, 8px); }
+.tq-mark { height: 30px; font: 500 72px/.8 var(--font-serif); color: var(--color-gold); }
+.tq blockquote { flex: 1; margin: 0; font: 420 clamp(1.15rem, 1rem + .5vw, 1.35rem)/1.4 var(--font-serif); letter-spacing: -.012em; text-wrap: pretty; }
+.tq figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+.tq-av { flex: none; display: grid; place-items: center; width: 42px; height: 48px; border-radius: 999px 999px 10px 10px;
+  background: linear-gradient(180deg, #f3d9a0, #E0A030); color: #3a2706; font: 600 15px var(--font-serif); }
+.tq-who b { display: block; font: 600 .9375rem var(--font-sans); }
+.tq-who small { color: var(--color-muted); font-size: .8125rem; }
+.tq-stars { margin-left: auto; color: var(--color-gold); letter-spacing: 2px; font-size: .8125rem; }

@@ -1,0 +1,37 @@
+/* Typographic system, loaded last. Fraunces for display and figures, Instrument Sans for everything else. */
+:root {
+  --t-h1: clamp(2.6rem, 1.35rem + 4.7vw, 5rem);
+  --t-h2: clamp(2rem, 1.2rem + 2.7vw, 3.35rem);
+  --t-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  --t-lead: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --t-small: .875rem;
+  --t-micro: .8125rem;
+}
+body { line-height: 1.65; letter-spacing: .002em; font-feature-settings: "kern", "liga", "calt"; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4 { font-variation-settings: "SOFT" 40; text-wrap: balance; }
+h1 { font-size: var(--t-h1); line-height: 1.01; letter-spacing: -.036em; font-weight: 460; }
+header.page-top h1 { max-width: 12ch; }
+h2 { font-size: var(--t-h2); line-height: 1.06; letter-spacing: -.03em; font-weight: 480; }
+h3 { font-size: var(--t-h3); line-height: 1.15; letter-spacing: -.02em; font-weight: 520; }
+p { text-wrap: pretty; }
+
+/* section intros */
+.head { margin-bottom: 40px; }
+.head p, header.page-top h1 + p { font-size: var(--t-lead); line-height: 1.6; color: var(--color-muted); max-width: 50ch; }
+.head h2 + p { margin-top: 16px; }
+header.page-top h1 + p { margin-top: 24px; }
+
+/* figures: lining, tabular, so prices and counts line up */
+.vrow b, .stat3 b, .stats b, .pgv, .gv, .rcount, .est b, .ptotal b, .tot b, .stepper output, .pk b, .pk2 b, .ref, .fr-head output, .fgrp h4 output, .ticket b {
+  font-variant-numeric: lining-nums tabular-nums; }
+.vrow b { font-weight: 500; letter-spacing: -.01em; }
+
+/* interface text */
+.navbar nav a { font-size: .9375rem; font-weight: 500; letter-spacing: .005em; }
+.btn { font-weight: 560; letter-spacing: .006em; }
+.field { font-size: var(--t-small); font-weight: 500; letter-spacing: .005em; }
+.badge, .bd2 { font-weight: 500; letter-spacing: .01em; }
+.small-note, .note, .cmp-note { font-size: var(--t-micro); line-height: 1.55; }
+.cat p, .vb .loc, .step p, .brk span { line-height: 1.5; }
+.step p { font-size: 1.0625rem; }
+.foot-brand p { letter-spacing: -.015em; }

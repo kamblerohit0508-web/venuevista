@@ -3,6 +3,13 @@ import { useEffect, useRef } from "react";
 import Reveal from "./Reveal";
 import type { Venue } from "@/lib/venues";
 import "./explore.css";
+import "./trust.css";
+
+const QUOTES = [
+  { q: "We compared three halls in one evening and sent one enquiry. Done.", n: "Ananya R.", w: "Wedding in Pune", i: "AR" },
+  { q: "The estimate was within a few thousand of the final quote.", n: "Kabir S.", w: "Offsite in Bengaluru", i: "KS" },
+  { q: "Filtering by guests saved us hours of phone calls.", n: "Meera T.", w: "Birthday in Mumbai", i: "MT" },
+];
 
 function CountUp({ to, decimals = 0 }: { to: number; decimals?: number }) {
   const ref = useRef<HTMLElement>(null);
@@ -41,10 +48,20 @@ export default function Trust({ venues }: { venues: Venue[] }) {
           <div><CountUp to={cities} /><span>cities</span></div>
           <div><CountUp to={avg} decimals={1} /><span>average rating</span></div>
         </Reveal>
-        <div className="quotes">
-          <Reveal><blockquote>We compared three halls in one evening and sent one enquiry. Done.<footer>Ananya R., wedding in Pune</footer></blockquote></Reveal>
-          <Reveal delay={0.1}><blockquote>The estimate was within a few thousand of the final quote.<footer>Kabir S., offsite in Bengaluru</footer></blockquote></Reveal>
-          <Reveal delay={0.2}><blockquote>Filtering by guests saved us hours of phone calls.<footer>Meera T., birthday in Mumbai</footer></blockquote></Reveal>
+        <div className="tq-grid">
+          {QUOTES.map((t, i) => (
+            <Reveal key={t.n} delay={i * 0.1} className="h-full">
+              <figure className="tq h-full">
+                <span className="tq-mark" aria-hidden="true">“</span>
+                <blockquote>{t.q}</blockquote>
+                <figcaption>
+                  <span className="tq-av" aria-hidden="true">{t.i}</span>
+                  <span className="tq-who"><b>{t.n}</b><small>{t.w}</small></span>
+                  <span className="tq-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
         <p className="note">Venue figures come from our database. Names and quotes are sample content for this prototype.</p>
       </div>
