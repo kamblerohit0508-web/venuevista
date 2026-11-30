@@ -6,6 +6,7 @@ import "./polish.css";
 import "./motion.css";
 import "./glass.css";
 import "./type.css";
+import "./fixes.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";

@@ -1,13 +1,15 @@
-/* thin gold arch outline around each category card; it grows and brightens with the card on hover */
-.cat { position: relative; }
-.cat::before {
-  content: ""; position: absolute; z-index: 0; left: -9px; right: -9px; top: -9px; aspect-ratio: 3 / 4.45; pointer-events: none;
-  border: 1px solid rgba(224, 160, 48, .55); border-radius: 999px 999px 18px 18px;
-  transition: left .5s var(--ease), right .5s var(--ease), top .5s var(--ease), border-color .4s, box-shadow .5s;
+/* category cards: a thin gold arch outline wraps exactly the photo; it grows and brightens on hover */
+.ring-wrap { position: relative; }
+.ring-wrap::before {
+  content: ""; position: absolute; inset: -9px; pointer-events: none;
+  border: 1px solid rgba(224, 160, 48, .55); border-radius: 999px 999px 22px 22px;
+  transition: inset .5s var(--ease), border-color .4s, box-shadow .5s;
 }
-.cat:hover::before, .cat:focus-visible::before {
-  left: -15px; right: -15px; top: -15px; border-color: var(--color-gold);
+.cat:hover .ring-wrap::before, .cat:focus-visible .ring-wrap::before {
+  inset: -14px; border-color: var(--color-gold);
   box-shadow: 0 0 0 1px rgba(224, 160, 48, .18), 0 18px 40px -22px rgba(224, 160, 48, .7);
 }
-.cat .arch { z-index: 1; }
-body .cats { padding-top: 18px; }
+.cat .arch { position: relative; z-index: 1; }
+/* room so neighbouring outlines never touch, and so the title clears the outline */
+body .cats { padding-top: 20px; gap: 32px; }
+body .cat h3 { margin-top: 28px; }
