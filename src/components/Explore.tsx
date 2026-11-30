@@ -7,6 +7,7 @@ import Reveal from "./Reveal";
 import VenueCard from "./VenueCard";
 import VenueArt from "./VenueArt";
 import FilterRail from "./FilterRail";
+import QuickStarts from "./QuickStarts";
 import { CITIES, EVENT_TYPES, estimateLakh, fmtLakh, type Venue } from "@/lib/venues";
 import "./explore.css";
 import "./compare.css";
@@ -129,9 +130,12 @@ export default function Explore({ venues }: { venues: Venue[] }) {
     <section id="explore" className="section">
       <div className="wrap">
         <Reveal>
-          <div className="head">
-            <h2>Narrow it down and watch the list respond.</h2>
-            <p>Filter by occasion, city, guests and budget. Pin up to three venues to compare them side by side.</p>
+          <div className="hd2">
+            <div>
+              <h2>Narrow it down and watch the list respond.</h2>
+              <p>Filter by occasion, city, guests and budget. Pin up to three venues to compare them side by side.</p>
+            </div>
+            <QuickStarts />
           </div>
         </Reveal>
 
