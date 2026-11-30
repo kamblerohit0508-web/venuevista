@@ -16,7 +16,7 @@ export default function Spotlight({ venues }: { venues: Venue[] }) {
     <section id="spotlight" className="section dark-ch dark-top">
       <div className="wrap spot">
         <Reveal>
-          <h2>In the spotlight: {v.name}</h2>
+          <h2>{v.name}</h2>
           <p className="mt-2 text-muted">{v.area}, {v.city} · ★ {v.rating.toFixed(1)}</p>
           <p className="mt-4 max-w-[52ch] text-[17px]">{v.description}</p>
           <div className="stat3">

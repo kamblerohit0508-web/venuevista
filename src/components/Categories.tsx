@@ -18,7 +18,7 @@ export default function Categories({ venues }: { venues: Venue[] }) {
   return (
     <section id="categories" className="section">
       <div className="wrap">
-        <Reveal><div className="head"><h2>What are you celebrating?</h2><p>Start with the occasion. We will show venues built for it.</p></div></Reveal>
+        <Reveal><div className="head"><h2>What are you celebrating?</h2><p>Start with the occasion and we will show you the places built for it.</p></div></Reveal>
         <div className="cats">
           {CATS.map((c, i) => {
             const vs = venues.filter((v) => v.eventTypes.includes(c.key));

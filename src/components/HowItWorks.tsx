@@ -32,7 +32,7 @@ export default function HowItWorks() {
   return (
     <section id="how" className="section band">
       <div className="wrap how">
-        <Reveal><div className="head"><h2>From idea to enquiry in three steps.</h2><p>No accounts, no payment. Just the venue, the date and a reply from the team.</p></div></Reveal>
+        <Reveal><div className="head"><h2>From idea to enquiry in three steps.</h2><p>No account and no payment. Share the venue, the date and your guest count, and the team replies.</p></div></Reveal>
         <div className="steps" ref={wrap}>
           <div className="fill" />
           {STEPS.map((s) => (

@@ -89,7 +89,7 @@ async function VenueContent({ params }: { params: Promise<{ slug: string }> }) {
 
         {similar.length > 0 && (
           <section className="dsec">
-            <h2>You might also like</h2>
+            <h2>More places like this</h2>
             <div className="vgrid mt-5" style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}>
               {similar.map((s, i) => <Reveal key={s.id} delay={i * 0.08} className="h-full"><VenueCard v={s} /></Reveal>)}
             </div>

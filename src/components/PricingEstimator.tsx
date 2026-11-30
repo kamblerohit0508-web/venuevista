@@ -32,7 +32,7 @@ export default function PricingEstimator({ venues }: { venues: V[] }) {
         <Reveal>
           <div className="head">
             <h2>See what it costs before you ask.</h2>
-            <p>Pick a venue and a guest count. The estimate is the venue fee plus catering per plate, the same number your enquiry carries.</p>
+            <p>Choose a venue and a guest count. The estimate is the venue fee plus catering per plate, the same figure your enquiry carries.</p>
           </div>
         </Reveal>
 

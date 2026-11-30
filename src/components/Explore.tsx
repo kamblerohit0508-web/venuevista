@@ -130,8 +130,8 @@ export default function Explore({ venues }: { venues: Venue[] }) {
       <div className="wrap">
         <Reveal>
           <div className="head">
-            <h2>Narrow it down, see results instantly.</h2>
-            <p>Every filter updates the list as you go. Pin up to three venues with Compare to see them side by side.</p>
+            <h2>Narrow it down and watch the list respond.</h2>
+            <p>Filter by occasion, city, guests and budget. Pin up to three venues to compare them side by side.</p>
           </div>
         </Reveal>
 
