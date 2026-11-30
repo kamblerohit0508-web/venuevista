@@ -1,3 +1,8 @@
+/* Opt out of forced dark modes: the design is light only. */
+html { color-scheme: only light; }
+html, body { overflow-x: clip; }
+:root { --pad: clamp(18px, 4vw, 56px); } /* the glass panel's side padding, shared so carousels can line up with it */
+
 /* featured cards: the photo grows to fill the row, so no empty space sits under the price */
 .feat .card { display: flex; flex-direction: column; }
 .feat .card > div:first-child { flex: 1 1 auto; }
@@ -22,7 +27,6 @@
 .qs a:hover { border-color: var(--color-gold); background: #fff; transform: translateY(-2px); }
 .qs a svg { color: var(--color-forest); transition: transform .25s var(--ease); }
 .qs a:hover svg { transform: translate(2px, -2px); }
-@media (max-width: 760px) { .hd2-aside, .qs { align-items: flex-start; text-align: left; } .qs-row { justify-content: flex-start; } }
 
 /* footer wordmark: frosted ivory glass with a faint gold rim and a glint that travels letter by letter */
 .wm { filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .3)); }
@@ -35,3 +39,35 @@
 }
 .wm.on span { animation: wm-glint 7s ease-in-out infinite; animation-delay: calc(var(--i) * 160ms); }
 @keyframes wm-glint { 0%, 60% { background-position: 130% 0, 0 0; } 100% { background-position: -30% 0, 0 0; } }
+
+/* ---------- Mobile and tablet ---------- */
+/* carousels run exactly to the glass panel's edges, and the panel clips them sideways */
+@media (max-width: 999px) {
+  main .section > .wrap { overflow-x: clip; }
+  body .cats { margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+}
+@media (max-width: 767px) {
+  body .feat { margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad) 18px; scroll-padding-inline: var(--pad); }
+}
+@media (max-width: 767px) {
+  /* tighter rhythm between panels */
+  main .section:not(.dark-top) { padding: 20px 0; }
+  main .section > .wrap, main.section > .wrap, .page-top > .wrap { padding: 26px var(--pad); }
+  .page-top { padding-top: 88px; }
+  /* section headers: text first, then the aside in one compact row */
+  .hd2 { gap: 18px; margin-bottom: 26px; }
+  .hd2 > div:first-child { flex-basis: 100%; }
+  .hd2-aside { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; text-align: left; }
+  .qs { align-items: flex-start; max-width: none; }
+  .qs-row { justify-content: flex-start; }
+  /* category cards: narrower so the next one peeks in */
+  body .cat { flex-basis: 60%; }
+  body .cats { gap: 26px; }
+  /* featured cards a little narrower too */
+  .feat > * { flex-basis: 80%; }
+}
+@media (max-width: 599px) {
+  header.page-top h1 { max-width: none; }
+  .head, .hd2 { margin-bottom: 22px; }
+  h2 { font-size: clamp(1.85rem, 1.2rem + 3vw, 2.4rem); }
+}
